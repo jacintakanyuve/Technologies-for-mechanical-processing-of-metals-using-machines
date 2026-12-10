@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Технология, 7 класс — Технологии механической обработки металлов с помощью станков (10.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1e3a8a;
+      --primary-mid: #2563eb;
+      --primary-light: #dbeafe;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --steel: #334155;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 3.9vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #dbeafe;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary-mid);
+    }
+
+    .tab-btn.done {
+      border-color: #93c5fd;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+
+    .callout {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary-mid);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .mm-detail-box {
+      background: #f8fafc;
+      border: 2px solid var(--primary-mid);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Interactive SVG & Controls */
+    .svg-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    /* Safety Cards */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .safety-card {
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .safety-card strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 250px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    .seq-pool, .seq-result {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .seq-btn {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seq-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .seq-selected-item {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-mid);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-mid);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary-mid);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Технология</span>
+        <span class="badge">7 класс</span>
+        <span class="badge">Дата создания: 10.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Технологии механической обработки металлов с помощью станков</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: изучите группы металлорежущих станков, устройство токарно-винторезного станка ТВ-6 и виды резцов, выполните расчёт режимов резания и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Металлорежущие станки и виды обработки металлов</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Металлостанки</span>
+        <small>Группы и процессы (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. ТВ-6, резцы и ТБ</span>
+        <small>Узлы и операции (12 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум</span>
+        <small>3 тренажёра (13 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Что такое механическая обработка металлов резанием?</h2>
+        <p><strong>Механическая обработка металлов на станках</strong> — это придание металлической заготовке (стальному прутку, втулке, отливке, поковке) точной геометрической формы, заданных чертежом размеров и низкой шероховатости поверхности путём <strong>снятия слоя металла (стружки)</strong> твёрдым режущим инструментом.</p>
+        <p>В отличие от обработки древесины, металлы обладают высокой прочностью и твёрдостью. Поэтому металлорежущие станки имеют массивную чугунную <strong>станину</strong>, мощный электропривод, жёсткое закрепление заготовки и специальный инструмент из <strong>быстрорежущей стали</strong> или <strong>твёрдого сплава</strong>.</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Классификация металлорежущих станков">
+            <rect x="200" y="10" width="360" height="48" rx="12" fill="#1e3a8a"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">МЕТАЛЛОРЕЖУЩИЕ СТАНКИ</text>
+            <text x="380" y="49" text-anchor="middle" fill="#dbeafe" font-size="12">основные группы станков для обработки металлов</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#64748b" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#64748b" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Токарные (ТВ-6/7)</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Фрезерные (НГФ)</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Сверлильные (НС)</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Шлифовальные</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#334155" font-size="12">• Валы, оси, болты,</text>
+            <text x="105" y="182" text-anchor="middle" fill="#334155" font-size="12">втулки, резьба</text>
+            <text x="105" y="200" text-anchor="middle" fill="#334155" font-size="12">• Инструмент: резец</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#334155" font-size="12">• Плоскости, пазы,</text>
+            <text x="290" y="182" text-anchor="middle" fill="#334155" font-size="12">уступы, зубья</text>
+            <text x="290" y="200" text-anchor="middle" fill="#334155" font-size="12">• Инструмент: фреза</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#334155" font-size="12">• Отверстия, фаски,</text>
+            <text x="475" y="182" text-anchor="middle" fill="#334155" font-size="12">зенкование, резьба</text>
+            <text x="475" y="200" text-anchor="middle" fill="#334155" font-size="12">• Инструмент: сверло</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#334155" font-size="12">• Высокая чистота</text>
+            <text x="657" y="182" text-anchor="middle" fill="#334155" font-size="12">и заточка резцов</text>
+            <text x="657" y="200" text-anchor="middle" fill="#334155" font-size="12">• Абразивный круг</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на узлы ниже, чтобы подробно разобрать виды металлообработки, роль СОЖ и особенности станков с ЧПУ.
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Токарная обработка (ТВ-6 / ТВ-7)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Фрезерование (НГФ-110Ш4)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Сверление и зенкование (НС-12)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Шлифование и заточка</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Режимы резания и СОЖ</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Станки с ЧПУ (современный завод)</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Сравнение основных школьных металлорежущих станков</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Станок</th>
+                <th>Главное движение (D<sub>r</sub>)</th>
+                <th>Движение подачи (D<sub>s</sub>)</th>
+                <th>Режущий инструмент</th>
+                <th>Получаемые поверхности</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Токарно-винторезный (ТВ-6, ТВ-7)</strong></td>
+                <td>Вращение заготовки в патроне</td>
+                <td>Перемещение резца на суппорте (продольное / поперечное)</td>
+                <td>Токарные резцы, свёрла (в задней бабке)</td>
+                <td>Цилиндры, конусы, торцы, канавки, резьба</td>
+              </tr>
+              <tr>
+                <td><strong>Горизонтально-фрезерный (НГФ-110Ш4)</strong></td>
+                <td>Вращение фрезы на оправке</td>
+                <td>Прямолинейная подача стола с тисками и заготовкой</td>
+                <td>Дисковые, цилиндрические и фасонные фрезы</td>
+                <td>Плоскости, уступы, пазы, шлицы, канавки</td>
+              </tr>
+              <tr>
+                <td><strong>Настольно-сверлильный (НС-12)</strong></td>
+                <td>Вращение сверла в шпинделе</td>
+                <td>Опускание вращающегося сверла вниз</td>
+                <td>Спиральные свёрла, зенкеры, развёртки</td>
+                <td>Сквозные и глухие цилиндрические отверстия, фаски</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Устройство ТВ-6, виды резцов и ТБ &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Интерактивная схема токарно-винторезного станка (ТВ-6 / ТВ-7)</h2>
+        <p>Нажимайте на названия узлов ниже, чтобы подсветить их на схеме станка и изучить назначение каждого механизма:</p>
+
+        <div class="step-controls" id="latheButtons">
+          <button class="step-chip active" onclick="selectLatheUnit(0, this)">1. Передняя бабка</button>
+          <button class="step-chip" onclick="selectLatheUnit(1, this)">2. Трёхкулачковый патрон</button>
+          <button class="step-chip" onclick="selectLatheUnit(2, this)">3. Суппорт и резцедержатель</button>
+          <button class="step-chip" onclick="selectLatheUnit(3, this)">4. Задняя бабка</button>
+          <button class="step-chip" onclick="selectLatheUnit(4, this)">5. Станина и коробка подач</button>
+        </div>
+
+        <div class="svg-stage" id="latheSvgBox"></div>
+        <div class="mm-detail-box" id="latheDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Виды токарных резцов по металлу и выполняемые операции</h2>
+        <p>Каждый токарный резец состоит из <strong>стержня (державки)</strong> и <strong>головки с режущей кромкой</strong> (из быстрорежущей стали или напайной пластины твёрдого сплава). Выберите вид резца, чтобы увидеть его операцию:</p>
+
+        <div class="step-controls" id="cutterButtons">
+          <button class="step-chip active" onclick="setCutterView(0, this)">1. Проходной резец</button>
+          <button class="step-chip" onclick="setCutterView(1, this)">2. Подрезной резец</button>
+          <button class="step-chip" onclick="setCutterView(2, this)">3. Отрезной резец</button>
+          <button class="step-chip" onclick="setCutterView(3, this)">4. Расточной резец</button>
+        </div>
+
+        <div class="svg-stage" id="cutterSvgBox"></div>
+        <p id="cutterDesc" class="callout-info"></p>
+      </div>
+
+      <div class="card">
+        <h2>3. Правила техники безопасности при станочной обработке металлов</h2>
+        <div class="safety-grid">
+          <div class="safety-card">
+            <strong>1. Никаких перчаток возле патрона!</strong>
+            Спецодежда застёгнута, волосы убраны под головной убор. Работать в перчатках на токарном, сверлильном и фрезерном станках строго запрещено — ткань может намотать на вращающийся шпиндель!
+          </div>
+          <div class="safety-card">
+            <strong>2. Вынимайте ключ из патрона!</strong>
+            Сразу после зажима детали в трёхкулачковом или сверлильном патроне обязательно выньте торцовый ключ — иначе при пуске станка он вылетит с огромной силой.
+          </div>
+          <div class="safety-card">
+            <strong>3. Острая и горячая стружка</strong>
+            Металлическая сливная стружка имеет бритвенно-острые края и раскаляется при резании. Убирайте её только стальным крючком и щёткой-смёткой после полной остановки станка.
+          </div>
+          <div class="safety-card">
+            <strong>4. Защитный экран и очки</strong>
+            Перед включением электродвигателя обязательно опустите защитный экран над зоной резания и наденьте защитные очки.
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум (3 тренажёра) &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1: Machine & Tool Matching -->
+      <div class="card">
+        <h2>Тренажёр 1. Выбор металлорежущего станка под технологическую операцию</h2>
+        <p>Определите для каждой операции по обработке металла, на каком станке её выполняют:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить выбор станков</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2: Safe Turning Sequence -->
+      <div class="card">
+        <h2>Тренажёр 2. Технологическая последовательность обтачивания вала на станке ТВ-6</h2>
+        <p>Нажимайте на этапы в правильном порядке — от подготовки станка до завершения измерения детали:</p>
+        <div class="seq-pool" id="seqPool"></div>
+        <h3>Выбранная последовательность:</h3>
+        <div class="seq-result" id="seqResult">
+          <p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного шага. Нажмите на первую операцию выше.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+          <button class="btn btn-primary" onclick="checkSeqTask()">Проверить последовательность</button>
+          <button class="btn btn-secondary" onclick="resetSeqTask()">Сбросить</button>
+        </div>
+        <div class="feedback-box" id="seqFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Turning Cutting Parameters Calculator -->
+      <div class="card">
+        <h2>Тренажёр 3. Расчёт режимов резания при точении стального вала</h2>
+        <p><strong>Задача технолога:</strong> на токарно-винторезном станке ТВ-6 необходимо обточить стальной цилиндрический вал диаметром <strong>D = 25 мм</strong> до диаметра <strong>d = 23 мм</strong> за один проход на длине <strong>L = 60 мм</strong>. Частота вращения шпинделя составляет <strong>n = 400 об/мин</strong>, а продольная подача резца <strong>S = 0,15 мм/об</strong>.</p>
+
+        <div class="callout">
+          <strong>Справочные формулы токарной обработки:</strong><br>
+          1) Глубина резания (слой, снимаемый на сторону, в мм): <code>t = (D &minus; d) / 2</code>.<br>
+          2) Скорость резания (м/мин): <code>v = (&pi; &times; D &times; n) / 1000</code>, где <code>&pi; &approx; 3,14</code>.<br>
+          3) Машинное время одного прохода (мин): <code>T = L / (S &times; n)</code>.
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calcDepth">1. Глубина резания t (мм):</label>
+            <select id="calcDepth">
+              <option value="">-- Выберите значение --</option>
+              <option value="0.5">0,5 мм</option>
+              <option value="1">1,0 мм</option>
+              <option value="2">2,0 мм</option>
+              <option value="4">4,0 мм</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcSpeed">2. Скорость резания v (м/мин):</label>
+            <select id="calcSpeed">
+              <option value="">-- Выберите значение --</option>
+              <option value="15.7">15,7 м/мин</option>
+              <option value="31.4">31,4 м/мин</option>
+              <option value="62.8">62,8 м/мин</option>
+              <option value="314">314,0 м/мин</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcTime">3. Машинное время прохода T (мин):</label>
+            <select id="calcTime">
+              <option value="">-- Выберите значение --</option>
+              <option value="0.5">0,5 мин (30 сек)</option>
+              <option value="1">1,0 мин (60 сек)</option>
+              <option value="1.5">1,5 мин (90 сек)</option>
+              <option value="2">2,0 мин (120 сек)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkCalcTask()">Проверить расчёт режимов</button>
+        <div class="feedback-box" id="calcFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к станку ТВ-6</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить знания о металлорежущих станках и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Егоров Даниил">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="7 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Технология &bull; <span id="resClass">7 класс</span></p>
+          <p><strong>Тема урока:</strong> Технологии механической обработки металлов с помощью станков</p>
+          <p><strong>Дата создания урока:</strong> 10.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #cbd5e1; margin: 12px 0;">
+          <p><strong>Выполнение практикума:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #475569; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Navigation
+    const stageTitles = {
+      1: "Этап 1 из 4: Металлорежущие станки и виды обработки металлов",
+      2: "Этап 2 из 4: Устройство токарного станка ТВ-6, виды резцов и ТБ",
+      3: "Этап 3 из 4: Интерактивный практикум (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Токарная обработка металлов (станки ТВ-6, ТВ-7)",
+        body: "<p>Служит для обработки наружных и внутренних поверхностей <strong>тел вращения</strong>: валов, осей, втулок, шайб, фланцев, конусов и нарезания резьбы.</p><ul><li>Заготовка вращается в <strong>трёхкулачковом самоцентрирующем патроне</strong>, а резец перемещается суппортом вдоль или поперёк оси детали.</li></ul>"
+      },
+      {
+        title: "2. Фрезерование металлов (станок НГФ-110Ш4)",
+        body: "<p>Обработка плоских поверхностей, прямоугольных уступов, шпоночных пазов и канавок с помощью многозубого вращающегося инструмента — <strong>фрезы</strong>.</p><ul><li>Заготовка неподвижно зажимается в станочных тисках на подвижном столе и подаётся прямолинейно навстречу зубьям вращающейся фрезы.</li></ul>"
+      },
+      {
+        title: "3. Сверление, зенкерование и развёртывание (НС-12)",
+        body: "<p>На настольно-сверлильном станке получают сквозные и глухие цилиндрические отверстия, снимают фаски (зенкование) и доводят отверстия до точного диаметра развёрткой.</p><ul><li>Металлическую заготовку обязательно зажимают в <strong>машинных тисках</strong> (удерживать металл руками при сверлении смертельно опасно!).</li></ul>"
+      },
+      {
+        title: "4. Шлифование и затачивание инструмента",
+        body: "<p><strong>Шлифование</strong> выполняется абразивным кругом с тысячами микроскопических режущих зёрен для достижения зеркальной чистоты и точности до <code>0,001–0,01 мм</code>.</p><ul><li>В школьной мастерской на <strong>заточном станке (электроточиле)</strong> восстанавливают остроту свёрл, зубил и токарных резцов.</li></ul>"
+      },
+      {
+        title: "5. Режимы резания и смазочно-охлаждающие жидкости (СОЖ)",
+        body: "<p>Три главных параметра режима резания металла: <strong>скорость резания (v)</strong>, <strong>подача (S)</strong> и <strong>глубина резания (t)</strong>.</p><ul><li>При резании стали выделяется много тепла, поэтому в зону резания подают <strong>СОЖ</strong> (смазочно-охлаждающую жидкость — эмульсию или масло): она охлаждает резец, уменьшает трение и улучшает гладкость детали.</li></ul>"
+      },
+      {
+        title: "6. Станки с ЧПУ (числовым программным управлением)",
+        body: "<p>На современных машиностроительных заводах токарные и фрезерные станки управляются компьютером по цифровой программе (<strong>G-code</strong>), созданной на основе 3D-модели детали.</p><ul><li>Они обеспечивают повторяемость и точность до микрометров, а человек выступает оператором-программистом.</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Interactive Lathe (TV-6) Diagram
+    const latheUnits = [
+      {
+        title: "1. Передняя (шпиндельная) бабка",
+        body: "<p>Содержит <strong>коробку скоростей</strong> (зубчатые передачи) и полый <strong>шпиндель</strong>, передающий вращение от электродвигателя к патрону. Рукоятками на передней бабке настраивают нужную частоту вращения (<code>n</code>, об/мин).</p>",
+        hl: 0
+      },
+      {
+        title: "2. Трёхкулачковый самоцентрирующий патрон",
+        body: "<p>Навинчивается на правый конец шпинделя. При вращении торцового ключа все три кулачка сходятся одновременно и <strong>автоматически центрируют</strong> круглую или шестигранную металлическую заготовку строго по оси вращения.</p>",
+        hl: 1
+      },
+      {
+        title: "3. Суппорт с резцедержателем",
+        body: "<p>Подвижная каретка на направляющих станины. В <strong>четырёхпозиционном резцедержателе</strong> жёстко зажимают резец (строго по высоте линии центров!). Маховиками продольной и поперечной подачи резец подводят к вращающейся детали.</p>",
+        hl: 2
+      },
+      {
+        title: "4. Задняя бабка",
+        body: "<p>Устанавливается на правом конце станины и фиксируется рукояткой. Служит для поддержки длинных валов <strong>вращающимся центром</strong> (чтобы вал не вибрировал) и для закрепления <strong>сверлильного патрона со сверлом</strong> при сверлении отверстий по оси детали.</p>",
+        hl: 3
+      },
+      {
+        title: "5. Станина, коробка подач и ходовой винт",
+        body: "<p><strong>Станина</strong> — тяжёлое чугунное основание с точными направляющими, гасящее вибрации. <strong>Коробка подач</strong> через <strong>ходовой вал</strong> и <strong>ходовой винт</strong> обеспечивает автоматическую (механическую) подачу суппорта и нарезание резьбы.</p>",
+        hl: 4
+      }
+    ];
+
+    function selectLatheUnit(idx, btnEl) {
+      document.querySelectorAll('#latheButtons .step-chip').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      var u = latheUnits[idx];
+
+      function sty(id, baseFill) {
+        return id === u.hl
+          ? 'fill="#fef3c7" stroke="#d97706" stroke-width="3.5"'
+          : 'fill="' + baseFill + '" stroke="#334155" stroke-width="2"';
+      }
+
+      document.getElementById('latheSvgBox').innerHTML =
+        '<svg viewBox="0 0 720 225" width="720" height="225" role="img" aria-label="Схема токарно-винторезного станка ТВ-6">' +
+          // 5. Stanina + feed box
+          '<rect x="30" y="150" width="660" height="32" rx="5" ' + sty(4, '#94a3b8') + '/>' +
+          '<rect x="45" y="182" width="110" height="26" rx="4" ' + sty(4, '#64748b') + '/>' +
+          '<rect x="565" y="182" width="110" height="26" rx="4" ' + sty(4, '#64748b') + '/>' +
+          '<line x1="160" y1="166" x2="660" y2="166" stroke="#1e293b" stroke-width="3" stroke-dasharray="8,3"/>' +
+          '<text x="360" y="202" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">5. Станина + коробка подач и ходовой винт</text>' +
+
+          // 1. Headstock
+          '<rect x="40" y="42" width="145" height="108" rx="8" ' + sty(0, '#cbd5e1') + '/>' +
+          '<circle cx="88" cy="96" r="16" fill="#475569"/>' +
+          '<circle cx="136" cy="96" r="12" fill="#475569"/>' +
+          '<text x="112" y="34" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">1. Передняя бабка</text>' +
+
+          // 2. 3-jaw chuck + workpiece
+          '<rect x="185" y="58" width="42" height="72" rx="4" ' + sty(1, '#64748b') + '/>' +
+          '<rect x="227" y="78" width="135" height="32" rx="3" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<text x="294" y="99" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">Заготовка</text>' +
+          '<text x="222" y="46" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">2. Патрон</text>' +
+
+          // 3. Support & tool post
+          '<rect x="330" y="114" width="115" height="36" rx="4" ' + sty(2, '#cbd5e1') + '/>' +
+          '<rect x="355" y="94" width="42" height="24" rx="3" ' + sty(2, '#94a3b8') + '/>' +
+          '<polygon points="355,98 340,104 355,108" fill="#dc2626"/>' +
+          '<circle cx="388" cy="134" r="11" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<text x="415" y="84" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">3. Суппорт + резец</text>' +
+
+          // 4. Tailstock
+          '<rect x="525" y="56" width="135" height="94" rx="8" ' + sty(3, '#cbd5e1') + '/>' +
+          '<polygon points="525,86 495,94 525,102" fill="#475569"/>' +
+          '<rect x="660" y="88" width="18" height="14" fill="#475569"/>' +
+          '<text x="592" y="44" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">4. Задняя бабка</text>' +
+        '</svg>';
+
+      document.getElementById('latheDetailBox').innerHTML = "<h4>" + u.title + "</h4>" + u.body;
+    }
+
+    // Stage 2: Lathe Cutters Visualizer
+    const cutterViews = [
+      {
+        desc: "<strong>1. Проходной резец:</strong> основной резец для наружного обтачивания цилиндрических и ступенчатых валов при <strong>продольной подаче</strong> (вдоль оси заготовки, уменьшая её диаметр с D до d).",
+        svg: '<svg viewBox="0 0 640 150" width="640" height="150"><rect x="70" y="34" width="320" height="46" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="275" y="44" width="115" height="26" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><polygon points="275,70 296,95 296,136 266,136 266,88" fill="#1e40af" stroke="#0f172a" stroke-width="2"/><line x1="340" y1="115" x2="235" y2="115" stroke="#0f766e" stroke-width="3"/><polygon points="228,115 240,109 240,121" fill="#0f766e"/><text x="485" y="62" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Продольная подача вдоль оси</text><text x="485" y="84" text-anchor="middle" fill="#475569" font-size="12">Уменьшает диаметр вала (D &rarr; d)</text></svg>'
+      },
+      {
+        desc: "<strong>2. Подрезной резец:</strong> используется для выравнивания <strong>торцовой (плоской) поверхности</strong> заготовки и получения точной длины детали при <strong>поперечной подаче</strong> (перпендикулярно оси вращения).",
+        svg: '<svg viewBox="0 0 640 150" width="640" height="150"><rect x="90" y="34" width="230" height="52" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/><polygon points="322,68 352,88 352,136 322,136" fill="#0f766e" stroke="#0f172a" stroke-width="2"/><line x1="378" y1="126" x2="378" y2="58" stroke="#dc2626" stroke-width="3"/><polygon points="378,52 372,64 384,64" fill="#dc2626"/><text x="505" y="62" text-anchor="middle" fill="#115e59" font-size="13" font-weight="bold">Поперечная подача по торцу</text><text x="505" y="84" text-anchor="middle" fill="#475569" font-size="12">Выравнивает торец детали под 90&deg;</text></svg>'
+      },
+      {
+        desc: "<strong>3. Отрезной (канавочный) резец:</strong> имеет узкую вытянутую режущую часть для прорезания узких кольцевых канавок и <strong>отрезания готовой детали</strong> от длинного прутка при поперечной подаче.",
+        svg: '<svg viewBox="0 0 640 150" width="640" height="150"><rect x="75" y="34" width="290" height="50" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="255" y="54" width="12" height="30" fill="#f8fafc"/><polygon points="256,56 266,56 266,136 250,136 250,104 256,104" fill="#d97706" stroke="#78350f" stroke-width="2"/><line x1="292" y1="126" x2="292" y2="66" stroke="#dc2626" stroke-width="3"/><polygon points="292,60 286,72 298,72" fill="#dc2626"/><text x="500" y="62" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Узкая режущая головка</text><text x="500" y="84" text-anchor="middle" fill="#475569" font-size="12">Прорезает канавки и отрезает деталь</text></svg>'
+      },
+      {
+        desc: "<strong>4. Расточной резец:</strong> тонкий длинный резец, который вводится <strong>внутрь предварительно просверленного отверстия</strong> втулки или кольца для увеличения его внутреннего диаметра до точного размера.",
+        svg: '<svg viewBox="0 0 640 150" width="640" height="150"><rect x="85" y="28" width="215" height="22" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="85" y="84" width="215" height="22" fill="#94a3b8" stroke="#334155" stroke-width="2"/><rect x="85" y="50" width="215" height="34" fill="#f1f5f9"/><polygon points="220,82 234,64 385,64 385,84 220,84" fill="#6d28d9" stroke="#3b0764" stroke-width="2"/><line x1="365" y1="118" x2="230" y2="118" stroke="#6d28d9" stroke-width="3"/><polygon points="222,118 234,112 234,124" fill="#6d28d9"/><text x="510" y="62" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="bold">Внутреннее растачивание</text><text x="510" y="84" text-anchor="middle" fill="#475569" font-size="12">Расширяет внутренний диаметр втулки</text></svg>'
+      }
+    ];
+
+    function setCutterView(idx, btnEl) {
+      document.querySelectorAll('#cutterButtons .step-chip').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('cutterSvgBox').innerHTML = cutterViews[idx].svg;
+      document.getElementById('cutterDesc').innerHTML = cutterViews[idx].desc;
+    }
+
+    // Stage 3 — Practice 1: Machine Tool Matching
+    const sortItemsData = [
+      { id: 0, text: "Наружное обтачивание цилиндрического стального вала и подрезание его торца", type: "tv" },
+      { id: 1, text: "Выборка прямоугольного шпоночного паза на плоской стальной пластине", type: "ngf" },
+      { id: 2, text: "Сверление сквозного отверстия Ø 8 мм и зенкование фаски в кронштейне", type: "ns" },
+      { id: 3, text: "Заточка затупившейся режущей кромки спирального сверла или зубила", type: "grind" },
+      { id: 4, text: "Отрезание готовой металлической втулки от длинного круглого прутка", type: "tv" },
+      { id: 5, text: "Фрезерование плоского уступа на корпусной стальной детали", type: "ngf" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-tv" onclick="pickSort(' + item.id + ', \'tv\')">Токарный ТВ-6</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-ngf" onclick="pickSort(' + item.id + ', \'ngf\')">Фрезерный НГФ</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-ns" onclick="pickSort(' + item.id + ', \'ns\')">Сверлильный НС-12</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-grind" onclick="pickSort(' + item.id + ', \'grind\')">Заточной</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      ['tv', 'ngf', 'ns', 'grind'].forEach(function(k) {
+        document.getElementById('sort-' + id + '-' + k).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите станок для всех 6 операций перед проверкой.";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 металлообрабатывающих операций распределены по станкам верно (6 из 6).";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно определено " + correct + " из 6. Помните: валы, торцы и отрезка — токарный ТВ-6; пазы и плоскости — фрезерный НГФ; отверстия — НС-12; заточка — заточной станок.";
+      }
+    }
+
+    // Stage 3 — Practice 2: Safe Turning Sequence on TV-6
+    const seqStepsCorrect = [
+      "1. Надеть спецодежду (без перчаток!), очки и проверить исправность станка",
+      "2. Закрепить заготовку в трёхкулачковом патроне (вынуть ключ!) и установить резец по линии центров",
+      "3. Настроить частоту вращения шпинделя, опустить защитный экран и включить станок",
+      "4. Плавно подвести резец к вращающейся заготовке и выполнить проход с заданной глубиной резания",
+      "5. Отвести резец, выключить станок, после полной остановки измерить деталь и убрать стружку крючком и щёткой"
+    ];
+    const seqShuffled = [
+      seqStepsCorrect[2],
+      seqStepsCorrect[0],
+      seqStepsCorrect[4],
+      seqStepsCorrect[1],
+      seqStepsCorrect[3]
+    ];
+    let selectedSeq = [];
+
+    function renderSeqTask() {
+      var pool = document.getElementById('seqPool');
+      pool.innerHTML = seqShuffled.map(function(text, idx) {
+        var cleanText = text.replace(/^\d+\.\s*/, '');
+        var already = (selectedSeq.indexOf(text) !== -1);
+        return '<button class="seq-btn" ' + (already ? 'disabled' : '') + ' onclick="chooseSeqStep(' + idx + ')">' + cleanText + '</button>';
+      }).join('');
+
+      var res = document.getElementById('seqResult');
+      if (selectedSeq.length === 0) {
+        res.innerHTML = '<p style="color: #64748b; font-size: 14px;">Пока не выбрано ни одного шага. Нажмите на первую операцию выше.</p>';
+      } else {
+        res.innerHTML = selectedSeq.map(function(text, i) {
+          var cleanText = text.replace(/^\d+\.\s*/, '');
+          return '<div class="seq-selected-item">Шаг ' + (i + 1) + ': ' + cleanText + '</div>';
+        }).join('');
+      }
+    }
+
+    function chooseSeqStep(shuffledIdx) {
+      var item = seqShuffled[shuffledIdx];
+      if (selectedSeq.indexOf(item) === -1) {
+        selectedSeq.push(item);
+        renderSeqTask();
+      }
+    }
+
+    function resetSeqTask() {
+      selectedSeq = [];
+      document.getElementById('seqFeedback').className = "feedback-box";
+      renderSeqTask();
+    }
+
+    function checkSeqTask() {
+      var fb = document.getElementById('seqFeedback');
+      if (selectedSeq.length < seqStepsCorrect.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите все 5 этапов токарной обработки по порядку.";
+        return;
+      }
+      var isOk = selectedSeq.every(function(val, i) { return val === seqStepsCorrect[i]; });
+      if (isOk) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! Безопасная технологическая цепочка работы на токарном станке собрана абсолютно верно.";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Порядок пока неточный. Начните со спецодежды, затем закрепление детали (ключ вынуть!) и резца, настройка оборотов и пуск, точение, остановка станка перед измерением и уборкой стружки.";
+      }
+    }
+
+    // Stage 3 — Practice 3: Turning Cutting Parameters Calculator
+    function checkCalcTask() {
+      var dp = document.getElementById('calcDepth').value;
+      var sp = document.getElementById('calcSpeed').value;
+      var tm = document.getElementById('calcTime').value;
+      var fb = document.getElementById('calcFeedback');
+
+      if (!dp || !sp || !tm) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите значения во всех трёх полях расчёта.";
+        return;
+      }
+
+      if (dp === "1" && sp === "31.4" && tm === "1") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Верно! Глубина резания t = (25 − 23)/2 = 1,0 мм; скорость резания v = (3,14 × 25 × 400)/1000 = 31,4 м/мин; время прохода T = 60 / (0,15 × 400) = 60 / 60 = 1,0 мин.";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть ошибка в расчёте. Проверьте: 1) t = (25 − 23)/2 = 1,0 мм (слой на сторону!); 2) v = (3,14 × 25 × 400)/1000 = 31,4 м/мин; 3) T = 60 / 60 = 1,0 мин.";
+      }
+    }
+
+    // Stage 4: Quiz Data (7 questions, 7th grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Какой узел токарно-винторезного станка ТВ-6 предназначен для автоматического центрирования и жёсткого закрепления круглой металлической заготовки?",
+        options: [
+          "Резцедержатель",
+          "Трёхкулачковый самоцентрирующий патрон",
+          "Задняя бабка",
+          "Коробка подач"
+        ],
+        answer: 1,
+        explain: "В трёхкулачковом самоцентрирующем патроне все три кулачка сходятся одновременно, центрируя заготовку по оси шпинделя."
+      },
+      {
+        type: "single",
+        q: "2. Какой вид токарного резца применяют для выравнивания плоского торца металлической детали под углом 90° к оси вращения?",
+        options: [
+          "Расточной резец",
+          "Подрезной резец",
+          "Резьбовой резец",
+          "Фреза"
+        ],
+        answer: 1,
+        explain: "Подрезной резец работает при поперечной подаче и формирует ровную торцовую поверхность."
+      },
+      {
+        type: "single",
+        q: "3. Для чего при станочной обработке металлов резанием в зону контакта резца с заготовкой подают СОЖ (смазочно-охлаждающую жидкость)?",
+        options: [
+          "Чтобы металл стал мягким, как пластилин",
+          "Для охлаждения инструмента и заготовки, уменьшения трения и повышения чистоты поверхности",
+          "Чтобы закрасить царапины на детали",
+          "Чтобы уменьшить частоту вращения шпинделя"
+        ],
+        answer: 1,
+        explain: "СОЖ отводит тепло от режущей кромки, снижает износ инструмента и улучшает качество обрабатываемой поверхности."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА строгих правила техники безопасности при работе на металлорежущих станках:",
+        options: [
+          "Сразу после закрепления заготовки в патроне необходимо вынуть торцовый ключ",
+          "Для защиты рук от стружки при точении на ТВ-6 обязательно надевать тканевые перчатки",
+          "Убирать острую металлическую стружку можно только крючком и щёткой-смёткой после полной остановки станка",
+          "Измерять диаметр вала штангенциркулем удобно прямо во время вращения патрона"
+        ],
+        answers: [0, 2],
+        explain: "Ключ в патроне при пуске вылетает как снаряд, а стружку убирают только крючком и щёткой после остановки. Перчатки и измерения на ходу строго запрещены!"
+      },
+      {
+        type: "single",
+        q: "5. На каком станке выполняют обработку плоских поверхностей и шпоночных пазов металла с помощью многозубого вращающегося инструмента?",
+        options: [
+          "На токарно-винторезном станке ТВ-6",
+          "На горизонтально-фрезерном станке НГФ-110Ш4",
+          "На заточном станке",
+          "На настольно-сверлильном станке НС-12"
+        ],
+        answer: 1,
+        explain: "Плоскости, уступы и пазы обрабатывают многозубой вращающейся фрезой на фрезерном станке (НГФ-110Ш4)."
+      },
+      {
+        type: "number",
+        q: "6. Стальной вал диаметром D = 30 мм обточили за один проход до диаметра d = 27 мм. Чему равна глубина резания t (в мм), если t = (D − d) / 2? (Введите число, например 1.5)",
+        validAnswers: ["1.5", "1,5"],
+        explain: "При точении за один оборот снимается слой с обеих сторон диаметра, поэтому глубина резания на сторону t = (30 − 27) / 2 = 1,5 мм."
+      },
+      {
+        type: "single",
+        q: "7. Что означает аббревиатура «станок с ЧПУ» в современном машиностроении?",
+        options: [
+          "Станок с частотным приводом ускорения",
+          "Станок с числовым программным управлением (обработка по цифровой программе)",
+          "Станок с чугунной плитой усиления",
+          "Станок с чистовой полировкой углов"
+        ],
+        answer: 1,
+        explain: "ЧПУ — числовое программное управление, при котором перемещениями инструмента и шпинделя управляет компьютер по заданной программе."
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "number") {
+          inputsHtml = '<input type="text" id="q_num_' + idx + '" class="text-input" placeholder="Введите число (например: 1.5)">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          var raw = (document.getElementById('q_num_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "7 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    selectLatheUnit(0, document.querySelector('#latheButtons .step-chip'));
+    setCutterView(0, document.querySelector('#cutterButtons .step-chip'));
+    renderSortTask();
+    renderSeqTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
